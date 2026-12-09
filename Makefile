@@ -10,6 +10,6 @@ mio.tab.c mio.tab.h: mio.y
 lex.yy.c: mio.l mio.tab.h
 	flex -o lex.yy.c mio.l
 clean:
-	rm -f mio.tab.c mio.tab.h lex.yy.c * .o mio mio.exe
+	rm -f mio.tab.c mio.tab.h lex.yy.c *.o mio mio.exe
 
 .PHONY: clean
