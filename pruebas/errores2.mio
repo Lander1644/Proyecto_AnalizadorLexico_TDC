@@ -1,0 +1,7 @@
+PROGRAMA Errores2
+A = 0x
+B = 0xff
+C = 2Variable
+D = A $ B
+IMPRIME "Hola
+FINPROG

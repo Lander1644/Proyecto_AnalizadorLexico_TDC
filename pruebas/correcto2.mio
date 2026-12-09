@@ -1,0 +1,12 @@
+PROGRAMA Mayor
+# Compara dos numeros
+LEE A
+LEE B
+SI A > B ENTONCES
+    IMPRIME "A es mayor"
+SINO
+    IMPRIME "B es mayor o igual"
+FINSI
+Suma = (A + B) * 0x2
+IMPRIME Suma
+FINPROG
