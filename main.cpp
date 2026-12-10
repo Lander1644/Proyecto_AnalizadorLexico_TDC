@@ -28,7 +28,7 @@ int main(int argc, char** argv) {
     while (yylex() != 0) {}
     escribirTablaLex(argv[1]);
     if (erroresLexicos > 0) {
-        cout << "Se encontraron " << erroresLexicos << "errores lexicos\n";
+        cout << "Se encontraron " << erroresLexicos << " errores léxicos\n";
         cout << "No se realiza el análisis sintáctico.\n";
         fclose(yyin);
         return 1;
@@ -40,12 +40,13 @@ int main(int argc, char** argv) {
     yyrestart(yyin);
     yylineno = 1;
 
-    int resultado = yyparse();
+    int errores = analizarSintaxis();
     fclose(yyin);
 
-    if (resultado == 0) {
-        cout << "Compilación completada :D\n";
+    if (errores == 0) {
+        cout << "Compilación exitosa\n";
         return 0;
     }
+    cout << "Error en la compilación: " << errores << (errores == 1 ? " error sintáctico.\n" : " errores sintácticos.\n");
     return 1;
 }

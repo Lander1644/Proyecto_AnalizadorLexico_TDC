@@ -1,0 +1,20 @@
+# Prueba de todas las sentencias del lenguaje MIO
+PROGRAMA Completo
+LEE Limite
+Contador = 0x0
+Suma = 0x0
+MIENTRAS Contador < Limite HACER
+    # SI anidado dentro de MIENTRAS, con y sin SINO
+    SI Contador == 0xA ENTONCES
+        IMPRIME "Llegamos a diez"
+    SINO
+        Suma = Suma + Contador * (0x2 - 0x1) / 0x1
+    FINSI
+    SI Suma <> 0xFF ENTONCES
+        IMPRIME Suma
+    FINSI
+    Contador = Contador + 0x1
+FINM
+IMPRIME "Resultado:"
+IMPRIME (Suma + 0x1) * 0x2
+FINPROG

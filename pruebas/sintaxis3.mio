@@ -1,0 +1,10 @@
+# Comparaciones mal escritas en MIENTRAS y SI
+PROGRAMA Ciclo
+I = 0x0
+MIENTRAS I < 0xA
+    I = I + 0x1
+FINM
+SI I 0xA ENTONCES
+    IMPRIME "Fin"
+FINSI
+FINPROG

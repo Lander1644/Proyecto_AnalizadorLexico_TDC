@@ -33,7 +33,14 @@ void errorLexico(const string& msg) {
          << " '" << yytext << "'" << endl;
     erroresLexicos++;
 }
+
+#define YY_USER_ACTION yylloc.first_line = yylloc.last_line = yylineno;
 %}
+
+    /*Comillas aceptadas: rectas (") y tipoggráficas en UTF-8 (“ ”)*/
+COMILLA \"|\xE2\x80\x9C|\xE2\x80\x9D
+    /*Cualquier caracter que no sea comilla ni salto de línea*/
+NOCOMILLA [^\"\xE2\n]|\xE2[^\x80\n]|\xE2\x80[^\x9C\x9D\n]
 
 %%
 
@@ -60,8 +67,8 @@ void errorLexico(const string& msg) {
 [0-9][0-9A-Za-z]*            { errorLexico("número inválido (debe iniciar con 0x)"); }
 
     /*Reglas para las literales de texto*/
-\"[^\"\n]*\"                 { agregar(textos, yytext); yylval.str = copia(); return TXT; }
-\"[^\"\n]*                   { errorLexico("texto sin cerrar"); }
+{COMILLA}{NOCOMILLA}*{COMILLA}  { agregar(textos, yytext); yylval.str = copia(); return TXT; }
+{COMILLA}{NOCOMILLA}*   { errorLexico("texto sin cerrar"); }
 
     /*Reglas para los operadores comparativos y numéricos*/
 "=="|">="|"<="|"<>"|">"|"<" { yylval.str = copia(); return OP_REL; }
@@ -71,6 +78,7 @@ void errorLexico(const string& msg) {
 ^[ \t]*#.*  { yylval.str = copia(); return COMENTARIO; }
 [ \t\r]+    {}
 \n  {}
+[\xC0-\xFF][\x80-\xBF]* { errorLexico("caracter no reconocido"); }
 .   { errorLexico("caracter no reconocido"); }
 %%
 

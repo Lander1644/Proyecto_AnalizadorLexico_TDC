@@ -1,0 +1,7 @@
+# Varios errores de sintaxis en sentencias simples
+PROGRAMA Errores
+X = 0x1 + + 0x2
+Y = * 0x3
+LEE
+IMPRIME Y
+FINPROG

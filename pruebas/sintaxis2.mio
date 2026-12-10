@@ -1,0 +1,8 @@
+# Un SI al que le falta el FINSI
+PROGRAMA SinFinSi
+LEE Edad
+SI Edad >= 0x12 ENTONCES
+    IMPRIME "Mayor de edad"
+SINO
+    IMPRIME "Menor de edad"
+FINPROG
